@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app/app
+      - ./data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:///./data/app.db
+      - ENVIRONMENT=production
+    restart: unless-stopped
+
+  test:
+    build: .
+    volumes:
+      - ./app:/app/app
+      - ./tests:/app/tests
+    environment:
+      - DATABASE_URL=sqlite:///./test.db
+      - ENVIRONMENT=testing
+    command: pytest
+    profiles:
+      - test
