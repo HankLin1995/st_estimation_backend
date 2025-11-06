@@ -9,7 +9,7 @@ class ProjectImage(Base):
 
     id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     project_id = Column(Integer, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
-    image_type = Column(String(20), nullable=False)  # 'close_up' (近照), 'far' (遠照), 'design' (設計圖)
+    image_type = Column(String(20), nullable=False)  # '近照', '遠照', '設計圖'
     file_name = Column(String(255))
     file_path = Column(String(500))
     mime_type = Column(String(50))  # image/jpeg, image/png, etc.

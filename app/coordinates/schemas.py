@@ -4,10 +4,9 @@ from datetime import datetime
 
 
 class CoordinateBase(BaseModel):
-    wgs84_lat: Optional[float] = None
-    wgs84_lng: Optional[float] = None
-    twd97_x: Optional[float] = None
-    twd97_y: Optional[float] = None
+    twd97_x: float
+    twd97_y: float
+    description: Optional[str] = Field(None, max_length=50)  # 起點/終點/會勘點
     order: Optional[int] = None
 
 
@@ -16,10 +15,9 @@ class CoordinateCreate(CoordinateBase):
 
 
 class CoordinateUpdate(BaseModel):
-    wgs84_lat: Optional[float] = None
-    wgs84_lng: Optional[float] = None
     twd97_x: Optional[float] = None
     twd97_y: Optional[float] = None
+    description: Optional[str] = Field(None, max_length=50)
     order: Optional[int] = None
 
 

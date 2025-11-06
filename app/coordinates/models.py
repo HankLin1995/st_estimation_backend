@@ -9,10 +9,9 @@ class Coordinate(Base):
 
     id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     project_id = Column(Integer, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
-    wgs84_lat = Column(Float)  # WGS84 緯度
-    wgs84_lng = Column(Float)  # WGS84 經度
-    twd97_x = Column(Float)
-    twd97_y = Column(Float)
+    twd97_x = Column(Float, nullable=False)  # TWD97 X 座標
+    twd97_y = Column(Float, nullable=False)  # TWD97 Y 座標
+    description = Column(String(50))  # 敘述：起點/終點/會勘點
     order = Column(Integer)
     created_at = Column(DateTime, default=datetime.utcnow)
 

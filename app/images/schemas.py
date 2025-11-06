@@ -4,7 +4,7 @@ from datetime import datetime
 
 
 class ImageBase(BaseModel):
-    image_type: str = Field(..., pattern="^(close_up|far|design)$")  # 限制為三種類型
+    image_type: str = Field(..., pattern="^(近照|遠照|設計圖)$")  # 限制為三種類型（中文）
     file_name: Optional[str] = Field(None, max_length=255)
     file_path: Optional[str] = Field(None, max_length=500)
     mime_type: Optional[str] = Field(None, max_length=50)
@@ -16,7 +16,7 @@ class ImageCreate(ImageBase):
 
 
 class ImageUpdate(BaseModel):
-    image_type: Optional[str] = Field(None, pattern="^(close_up|far|design)$")
+    image_type: Optional[str] = Field(None, pattern="^(近照|遠照|設計圖)$")
     file_name: Optional[str] = Field(None, max_length=255)
     file_path: Optional[str] = Field(None, max_length=500)
     mime_type: Optional[str] = Field(None, max_length=50)
