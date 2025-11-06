@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from app.database import init_db
 from app.projects.routers import router as projects_router
 from app.coordinates.routers import router as coordinates_router
+from app.images.routers import router as images_router
 
 
 @asynccontextmanager
@@ -31,6 +32,7 @@ app.add_middleware(
 
 app.include_router(projects_router)
 app.include_router(coordinates_router)
+app.include_router(images_router)
 
 
 @app.get("/")

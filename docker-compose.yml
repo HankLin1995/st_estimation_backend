@@ -21,6 +21,6 @@ services:
     environment:
       - DATABASE_URL=sqlite:///./test.db
       - ENVIRONMENT=testing
-    command: pytest
+    command: pytest -v --tb=short --color=yes
     profiles:
       - test

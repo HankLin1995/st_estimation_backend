@@ -4,13 +4,14 @@ from datetime import datetime
 
 
 class ProjectBase(BaseModel):
-    project_id: str = Field(..., max_length=50)
     work_place: Optional[str] = Field(None, max_length=50)
     work_place2: Optional[str] = Field(None, max_length=50)
     work_manage: Optional[str] = Field(None, max_length=50)
     work_station: Optional[str] = Field(None, max_length=50)
     work_name: str = Field(..., max_length=200)
     work_benefit: Optional[str] = Field(None, max_length=50)
+    waterway_type: Optional[str] = Field(None, max_length=100)  # 水路分類
+    benefit_description: Optional[str] = Field(None, max_length=500)  # 效益說明
     work_place_water: Optional[str] = Field(None, max_length=50)
     work_place_detail: Optional[str] = Field(None, max_length=50)
     work_water_check: Optional[bool] = False
@@ -31,6 +32,8 @@ class ProjectUpdate(BaseModel):
     work_station: Optional[str] = Field(None, max_length=50)
     work_name: Optional[str] = Field(None, max_length=200)
     work_benefit: Optional[str] = Field(None, max_length=50)
+    waterway_type: Optional[str] = Field(None, max_length=100)
+    benefit_description: Optional[str] = Field(None, max_length=500)
     work_place_water: Optional[str] = Field(None, max_length=50)
     work_place_detail: Optional[str] = Field(None, max_length=50)
     work_water_check: Optional[bool] = None

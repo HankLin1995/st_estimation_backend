@@ -9,12 +9,6 @@ router = APIRouter(prefix="/api/projects", tags=["projects"])
 
 @router.post("/", response_model=schemas.ProjectResponse, status_code=201)
 def create_project(project: schemas.ProjectCreate, db: Session = Depends(get_db)):
-    db_project = db.query(models.Project).filter(
-        models.Project.project_id == project.project_id
-    ).first()
-    if db_project:
-        raise HTTPException(status_code=400, detail="Project ID already exists")
-    
     new_project = models.Project(**project.model_dump())
     db.add(new_project)
     db.commit()
@@ -45,9 +39,9 @@ def get_projects(
 
 
 @router.get("/{project_id}", response_model=schemas.ProjectResponse)
-def get_project(project_id: str, db: Session = Depends(get_db)):
+def get_project(project_id: int, db: Session = Depends(get_db)):
     project = db.query(models.Project).filter(
-        models.Project.project_id == project_id
+        models.Project.id == project_id
     ).first()
     if not project:
         raise HTTPException(status_code=404, detail="Project not found")
@@ -56,12 +50,12 @@ def get_project(project_id: str, db: Session = Depends(get_db)):
 
 @router.put("/{project_id}", response_model=schemas.ProjectResponse)
 def update_project(
-    project_id: str,
+    project_id: int,
     project_update: schemas.ProjectUpdate,
     db: Session = Depends(get_db)
 ):
     project = db.query(models.Project).filter(
-        models.Project.project_id == project_id
+        models.Project.id == project_id
     ).first()
     if not project:
         raise HTTPException(status_code=404, detail="Project not found")
@@ -76,9 +70,9 @@ def update_project(
 
 
 @router.delete("/{project_id}", status_code=204)
-def delete_project(project_id: str, db: Session = Depends(get_db)):
+def delete_project(project_id: int, db: Session = Depends(get_db)):
     project = db.query(models.Project).filter(
-        models.Project.project_id == project_id
+        models.Project.id == project_id
     ).first()
     if not project:
         raise HTTPException(status_code=404, detail="Project not found")

@@ -8,12 +8,11 @@ class Coordinate(Base):
     __tablename__ = "coordinates"
 
     id = Column(Integer, primary_key=True, index=True, autoincrement=True)
-    project_id = Column(String(50), ForeignKey("projects.project_id", ondelete="CASCADE"), nullable=False)
-    lat = Column(Float)
-    lon = Column(Float)
+    project_id = Column(Integer, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    wgs84_lat = Column(Float)  # WGS84 緯度
+    wgs84_lng = Column(Float)  # WGS84 經度
     twd97_x = Column(Float)
     twd97_y = Column(Float)
-    label = Column(String(50))
     order = Column(Integer)
     created_at = Column(DateTime, default=datetime.utcnow)
 

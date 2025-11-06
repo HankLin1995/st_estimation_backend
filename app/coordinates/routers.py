@@ -10,7 +10,7 @@ router = APIRouter(prefix="/api/coordinates", tags=["coordinates"])
 
 @router.post("/", response_model=schemas.CoordinateResponse, status_code=201)
 def create_coordinate(coordinate: schemas.CoordinateCreate, db: Session = Depends(get_db)):
-    project = db.query(Project).filter(Project.project_id == coordinate.project_id).first()
+    project = db.query(Project).filter(Project.id == coordinate.project_id).first()
     if not project:
         raise HTTPException(status_code=404, detail="Project not found")
     
@@ -22,8 +22,8 @@ def create_coordinate(coordinate: schemas.CoordinateCreate, db: Session = Depend
 
 
 @router.get("/project/{project_id}", response_model=List[schemas.CoordinateResponse])
-def get_project_coordinates(project_id: str, db: Session = Depends(get_db)):
-    project = db.query(Project).filter(Project.project_id == project_id).first()
+def get_project_coordinates(project_id: int, db: Session = Depends(get_db)):
+    project = db.query(Project).filter(Project.id == project_id).first()
     if not project:
         raise HTTPException(status_code=404, detail="Project not found")
     
